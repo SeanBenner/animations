@@ -1,0 +1,3 @@
+{
+  "install": "set -euo pipefail; PKGS='libcairo2-dev libpango1.0-dev pkg-config ffmpeg texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-science dvisvgm'; MISSING=''; for p in $PKGS; do dpkg -s \"$p\" >/dev/null 2>&1 || MISSING=\"$MISSING $p\"; done; if [ -n \"$MISSING\" ]; then sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends $MISSING; fi; uv venv --allow-existing .venv; uv pip install --python .venv/bin/python -r pyproject.toml; sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; LINE=\"export PATH=\\\"$(pwd)/.venv/bin:\\$PATH\\\"\"; grep -qxF \"$LINE\" ~/.bashrc || echo \"$LINE\" >> ~/.bashrc"
+}
