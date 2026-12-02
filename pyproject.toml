@@ -1,0 +1,12 @@
+[project]
+name = "animations"
+version = "0.1.0"
+description = "Mathematical and high-dimensional visualizations built with Manim Community Edition."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "manim>=0.19.0",
+    "networkx>=3.4",
+    "numpy>=2.0",
+    "scipy>=1.14",
+]
